@@ -44,11 +44,11 @@ def tiny_imagenet_loader(rootpath:str,batch_size):
     #     target_transform=None,对标签进行变化的函数
     #     loader=default_loader,默认为PIL）
     val_dataset = ValDataset(val_dataset_path, train_dataset.class_to_idx, transform=data_transform)
-    train_loader = DataLoader(train_dataset, batch_size=500, shuffle=True, pin_memory=True)
+    train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True, pin_memory=True)
     # shuffle是否在每个epooch开始前打乱数据，batch_size，每个batch大小，默认为1
     # num_workers, 多少个子进程来加载,默认为0,只有主进程, drop_last,如果最后一个batch不足batch_size,就丢弃
     # pin_memory_device,定将数据固定在哪个设备的内存上（比如 "cuda:0"）
-    val_loader = DataLoader(val_dataset, batch_size=500, shuffle=True, pin_memory=True)
+    val_loader = DataLoader(val_dataset, batch_size=batch_size, shuffle=True, pin_memory=True)
 
     return train_loader,val_loader
 
